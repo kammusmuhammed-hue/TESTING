@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <title>🎄 Yılbaşı Mesaj Ağacı</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Firebase SDK -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+    import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyD_pa-GRWgkugr2Ifc4u0jfjwJvelX47OQ",
+      authDomain: "dgdhhdhfh.firebaseapp.com",
+      projectId: "dgdhhdhfh",
+      storageBucket: "dgdhhdhfh.firebasestorage.app",
+      messagingSenderId: "231138987644",
+      appId: "1:231138987644:web:d5b2422d1ddbe33bfec3f9"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    window.sendMessage = async () => {
+      const name = document.getElementById("name").value.trim();
+      const message = document.getElementById("message").value.trim();
+
+      if (!name || !message) {
+        alert("İsim ve mesaj boş olamaz!");
+        return;
+      }
+
+      try {
+        await addDoc(collection(db, "messages"), {
+          name,
+          message,
+          time: serverTimestamp()
+        });
+
+        alert("🎉 Mesaj gönderildi!");
+        document.getElementById("name").value = "";
+        document.getElementById("message").value = "";
+      } catch (e) {
+        alert("Hata: " + e.message);
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #0b3d2e;
+      color: white;
+      text-align: center;
+      padding: 30px;
+    }
+    input, textarea {
+      width: 90%;
+      max-width: 400px;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 5px;
+      border: none;
+    }
+    button {
+      padding: 10px 25px;
+      font-size: 16px;
+      border: none;
+      border-radius: 5px;
+      background: #ffcc00;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+  <h1>🎄 Yılbaşı Mesaj Ağacı</h1>
+
+  <input id="name" placeholder="İsmin" />
+  <textarea id="message" placeholder="Yılbaşı mesajın"></textarea>
+  <br>
+  <button onclick="sendMessage()">Gönder</button>
+</body>
+</html>
